@@ -10,7 +10,13 @@ from sklearn.metrics.pairwise import cosine_similarity
 app = Flask(__name__)
 CORS(app)
 app.secret_key = "halowarga_secret_key_2024"
-DB = os.path.join(os.path.dirname(__file__), "database.db")
+
+# Di Vercel, filesystem bersifat read-only kecuali folder /tmp
+if os.environ.get("VERCEL"):
+    DB = "/tmp/database.db"
+else:
+    DB = os.path.join(os.path.dirname(__file__), "database.db")
+    
 CSV_PATH = os.path.join(os.path.dirname(__file__), "dataset", "faq.csv")
 
 # Global NLP Engine (akan diisi setelah DB siap)
