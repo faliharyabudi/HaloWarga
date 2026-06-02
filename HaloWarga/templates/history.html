@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Chat - HaloWarga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Plus Jakarta Sans',sans-serif;background:#0a0a0a;color:#f0fdf4;min-height:100vh}
+        body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+
+        .container{max-width:900px;margin:0 auto;padding:40px 24px;position:relative;z-index:1}
+
+        .page-nav{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+        .page-nav a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:14px;transition:color 0.2s}
+        .page-nav a:hover{color:#34d399}
+
+        .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;animation:fadeUp 0.5s ease forwards}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .page-header h1{font-size:28px;font-weight:800}
+        .page-header p{font-size:14px;color:rgba(255,255,255,0.35)}
+        .btn-clear{padding:10px 20px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.12);color:#fca5a5;border-radius:10px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;text-decoration:none;transition:all 0.2s}
+        .btn-clear:hover{background:rgba(239,68,68,0.15)}
+
+        .chat-list{display:flex;flex-direction:column;gap:12px}
+        .chat-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px 24px;transition:all 0.3s;animation:fadeUp 0.5s ease forwards}
+        .chat-item:hover{border-color:rgba(5,150,105,0.15);transform:translateX(4px)}
+        .chat-item-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+        .chat-id{font-size:11px;color:rgba(255,255,255,0.2);font-weight:600}
+        .chat-time{font-size:11px;color:rgba(255,255,255,0.2)}
+        .chat-row{display:flex;gap:12px;margin-bottom:10px}
+        .chat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;min-width:60px;padding-top:2px}
+        .chat-label.user{color:#60a5fa}
+        .chat-label.bot{color:#34d399}
+        .chat-text{font-size:14px;color:rgba(255,255,255,0.75);line-height:1.6;flex:1}
+
+        .empty-state{text-align:center;padding:80px 20px}
+        .empty-state svg{margin-bottom:16px;opacity:0.2}
+        .empty-state h3{font-size:18px;font-weight:600;color:rgba(255,255,255,0.3);margin-bottom:8px}
+        .empty-state p{font-size:14px;color:rgba(255,255,255,0.15)}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-nav">
+            <a href="/admin">&larr; Dashboard</a>
+            <a href="/">Beranda</a>
+        </div>
+
+        <div class="page-header">
+            <div>
+                <h1>Riwayat Chat</h1>
+                <p>Daftar percakapan warga dengan chatbot HaloWarga</p>
+            </div>
+            <a href="/history/clear" class="btn-clear" onclick="return confirm('Yakin hapus semua riwayat?')">Hapus Semua</a>
+        </div>
+
+        {% if data %}
+        <div class="chat-list">
+            {% for row in data %}
+            <div class="chat-item" style="animation-delay: {{ loop.index * 0.03 }}s">
+                <div class="chat-item-header">
+                    <span class="chat-id">Chat #{{ row[0] }}</span>
+                    <span class="chat-time">{{ row[3] if row|length > 3 else '' }}</span>
+                </div>
+                <div class="chat-row">
+                    <span class="chat-label user">User</span>
+                    <span class="chat-text">{{ row[1] }}</span>
+                </div>
+                <div class="chat-row">
+                    <span class="chat-label bot">Bot</span>
+                    <span class="chat-text">{{ row[2] }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <h3>Belum Ada Riwayat</h3>
+            <p>Chatbot belum menerima pertanyaan dari warga.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

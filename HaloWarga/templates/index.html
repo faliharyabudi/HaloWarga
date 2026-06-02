@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaloWarga - Chatbot Pelayanan Desa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#grad1)"/>
+                        <path d="M8 16C8 11.58 11.58 8 16 8C20.42 8 24 11.58 24 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="12" cy="16" r="2" fill="white"/>
+                        <circle cx="20" cy="16" r="2" fill="white"/>
+                        <path d="M12 22C12 22 14 24 16 24C18 24 20 22 20 22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#059669"/>
+                                <stop offset="1" stop-color="#0d9488"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-text">HaloWarga</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Beranda</a>
+                <a href="/login" class="nav-link">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Berbasis Natural Language Processing
+                </div>
+                <h1 class="hero-title">
+                    Pelayanan Desa<br>
+                    <span class="title-accent">Lebih Cepat</span><br>
+                    &amp; Modern
+                </h1>
+                <p class="hero-description">
+                    Tanyakan syarat surat, jam operasional, jadwal posyandu, dan informasi desa lainnya kapan saja. Chatbot kami siap membantu 24 jam.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">{{ faq_count }}</span>
+                        <span class="stat-label">Data FAQ</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">{{ chat_count }}</span>
+                        <span class="stat-label">Total Chat</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Aktif</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="document.getElementById('chatSection').scrollIntoView({behavior:'smooth'})">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Mulai Chat
+                    </button>
+                    <button class="btn-secondary" onclick="document.getElementById('featuresSection').scrollIntoView({behavior:'smooth'})">
+                        Pelajari Lebih Lanjut
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="chat-preview">
+                    <div class="preview-header">
+                        <div class="preview-avatar">
+                            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                                <rect width="32" height="32" rx="8" fill="#059669"/>
+                                <path d="M8 16C8 11.58 11.58 8 16 8C20.42 8 24 11.58 24 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="12" cy="16" r="2" fill="white"/>
+                                <circle cx="20" cy="16" r="2" fill="white"/>
+                                <path d="M12 22C12 22 14 24 16 24C18 24 20 22 20 22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="preview-name">HaloWarga</div>
+                            <div class="preview-status">
+                                <span class="status-dot"></span> Online
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-messages">
+                        <div class="msg bot-msg animate-msg" style="animation-delay: 0.3s">
+                            Halo! Saya HaloWarga. Ada yang bisa saya bantu?
+                        </div>
+                        <div class="msg user-msg animate-msg" style="animation-delay: 0.8s">
+                            Jam buka kantor desa?
+                        </div>
+                        <div class="msg bot-msg animate-msg" style="animation-delay: 1.3s">
+                            Kantor desa buka pukul 08.00 - 15.00 WIB dari Senin sampai Jumat.
+                        </div>
+                        <div class="msg user-msg animate-msg" style="animation-delay: 1.8s">
+                            Syarat surat domisili?
+                        </div>
+                        <div class="msg bot-msg animate-msg" style="animation-delay: 2.3s">
+                            Untuk membuat surat domisili silakan bawa KTP dan Kartu Keluarga ke kantor desa.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="featuresSection">
+        <div class="features-container">
+            <div class="section-header">
+                <span class="section-badge">Fitur Unggulan</span>
+                <h2 class="section-title">Kenapa Pakai HaloWarga?</h2>
+                <p class="section-desc">Sistem chatbot yang dirancang khusus untuk mempermudah akses informasi layanan desa.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" style="animation-delay: 0.1s">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #059669, #10b981)">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                    </div>
+                    <h3>24 Jam Aktif</h3>
+                    <p>Warga bisa bertanya kapan saja tanpa harus menunggu jam kantor buka.</p>
+                </div>
+                <div class="feature-card" style="animation-delay: 0.2s">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #0d9488, #14b8a6)">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/>
+                        </svg>
+                    </div>
+                    <h3>Respon Cepat</h3>
+                    <p>Jawaban otomatis dalam hitungan detik berkat teknologi TF-IDF dan Cosine Similarity.</p>
+                </div>
+                <div class="feature-card" style="animation-delay: 0.3s">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4)">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Basis NLP</h3>
+                    <p>Menggunakan Natural Language Processing untuk memahami pertanyaan warga secara alami.</p>
+                </div>
+                <div class="feature-card" style="animation-delay: 0.4s">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #7c3aed, #8b5cf6)">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18"/>
+                            <path d="M9 21V9"/>
+                        </svg>
+                    </div>
+                    <h3>Dashboard Admin</h3>
+                    <p>Kelola data FAQ, lihat riwayat chat, dan pantau statistik penggunaan.</p>
+                </div>
+                <div class="feature-card" style="animation-delay: 0.5s">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #ea580c, #f97316)">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Mudah Digunakan</h3>
+                    <p>Antarmuka sederhana dan ramah pengguna untuk semua kalangan warga desa.</p>
+                </div>
+                <div class="feature-card" style="animation-delay: 0.6s">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #be185d, #ec4899)">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Data Aman</h3>
+                    <p>Semua data tersimpan aman di database SQLite dengan sistem login admin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section class="chat-section" id="chatSection">
+        <div class="chat-container">
+            <div class="section-header">
+                <span class="section-badge">Demo Chatbot</span>
+                <h2 class="section-title">Coba Sekarang</h2>
+                <p class="section-desc">Ketik pertanyaan tentang layanan desa di bawah ini.</p>
+            </div>
+            <div class="chat-window">
+                <div class="chat-header-bar">
+                    <div class="chat-header-left">
+                        <div class="chat-avatar">
+                            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                                <rect width="32" height="32" rx="8" fill="white" fill-opacity="0.2"/>
+                                <path d="M8 16C8 11.58 11.58 8 16 8C20.42 8 24 11.58 24 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="12" cy="16" r="2" fill="white"/>
+                                <circle cx="20" cy="16" r="2" fill="white"/>
+                                <path d="M12 22C12 22 14 24 16 24C18 24 20 22 20 22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="chat-header-name">HaloWarga Bot</div>
+                            <div class="chat-header-status">
+                                <span class="status-dot-live"></span> Online - Siap Membantu
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-header-right">
+                        <button class="btn-clear-chat" onclick="clearChat()" title="Bersihkan Chat">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3,6 5,6 21,6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatBox">
+                    <div class="msg-row bot-row fade-in">
+                        <div class="msg-avatar-small bot-avatar">
+                            <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+                                <path d="M8 16C8 11.58 11.58 8 16 8C20.42 8 24 11.58 24 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="12" cy="16" r="2" fill="white"/>
+                                <circle cx="20" cy="16" r="2" fill="white"/>
+                                <path d="M12 22C12 22 14 24 16 24C18 24 20 22 20 22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="msg-bubble bot-bubble">
+                            <div class="msg-text">Halo! Saya <strong>HaloWarga</strong>, chatbot pelayanan desa. Silakan tanyakan informasi tentang layanan desa seperti surat-menyurat, jadwal, atau kontak kantor desa.</div>
+                            <div class="msg-time">Sekarang</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-suggestions" id="suggestions">
+                    <button class="suggestion-chip" onclick="sendSuggestion('Jam buka kantor desa')">Jam buka kantor desa</button>
+                    <button class="suggestion-chip" onclick="sendSuggestion('Syarat surat domisili')">Syarat surat domisili</button>
+                    <button class="suggestion-chip" onclick="sendSuggestion('Jadwal posyandu')">Jadwal posyandu</button>
+                    <button class="suggestion-chip" onclick="sendSuggestion('Siapa kepala desa')">Siapa kepala desa</button>
+                    <button class="suggestion-chip" onclick="sendSuggestion('Nomor telepon desa')">Nomor telepon desa</button>
+                    <button class="suggestion-chip" onclick="sendSuggestion('Cara membuat KTP')">Cara membuat KTP</button>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="msgInput" placeholder="Ketik pertanyaan Anda di sini..." autocomplete="off">
+                    <button class="btn-send" id="sendBtn" onclick="sendMessage()">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22,2 15,22 11,13 2,9"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="how-container">
+            <div class="section-header">
+                <span class="section-badge">Cara Kerja</span>
+                <h2 class="section-title">Bagaimana Sistem Ini Bekerja?</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card" style="animation-delay: 0.1s">
+                    <div class="step-number">01</div>
+                    <h3>User Bertanya</h3>
+                    <p>Warga mengetik pertanyaan dalam bahasa sehari-hari di kolom chat.</p>
+                </div>
+                <div class="step-card" style="animation-delay: 0.2s">
+                    <div class="step-number">02</div>
+                    <h3>NLP Preprocessing</h3>
+                    <p>Sistem melakukan case folding, tokenization, dan TF-IDF vectorization.</p>
+                </div>
+                <div class="step-card" style="animation-delay: 0.3s">
+                    <div class="step-number">03</div>
+                    <h3>Cosine Similarity</h3>
+                    <p>Sistem mencari pertanyaan paling mirip dari database menggunakan Cosine Similarity.</p>
+                </div>
+                <div class="step-card" style="animation-delay: 0.4s">
+                    <div class="step-number">04</div>
+                    <h3>Jawaban Tampil</h3>
+                    <p>Jawaban yang relevan ditampilkan secara otomatis kepada warga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-icon">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#grad2)"/>
+                            <path d="M8 16C8 11.58 11.58 8 16 8C20.42 8 24 11.58 24 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="12" cy="16" r="2" fill="white"/>
+                            <circle cx="20" cy="16" r="2" fill="white"/>
+                            <path d="M12 22C12 22 14 24 16 24C18 24 20 22 20 22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="grad2" x1="0" y1="0" x2="32" y2="32">
+                                    <stop stop-color="#059669"/>
+                                    <stop offset="1" stop-color="#0d9488"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="brand-text">HaloWarga</span>
+                </div>
+                <p class="footer-text">Chatbot Pelayanan Desa Berbasis Natural Language Processing (NLP)<br>Menggunakan metode TF-IDF dan Cosine Similarity.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HaloWarga - QCaw Tim</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
