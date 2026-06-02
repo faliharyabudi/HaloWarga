@@ -10,8 +10,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 app = Flask(__name__)
 CORS(app)
 app.secret_key = "halowarga_secret_key_2024"
-DB = "database.db"
-CSV_PATH = os.path.join("dataset", "faq.csv")
+DB = os.path.join(os.path.dirname(__file__), "database.db")
+CSV_PATH = os.path.join(os.path.dirname(__file__), "dataset", "faq.csv")
 
 # Global NLP Engine (akan diisi setelah DB siap)
 nlp_engine = None
