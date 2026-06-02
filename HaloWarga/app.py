@@ -17,7 +17,7 @@ CSV_PATH = os.path.join("dataset", "faq.csv")
 nlp_engine = None
 
 # Konfigurasi Gemini
-GEMINI_API_KEY = "AIzaSyDDHfpOkXDFGdNjcgFssGELCASvL5ScHtk"
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyDDHfpOkXDFGdNjcgFssGELCASvL5ScHtk")
 genai.configure(api_key=GEMINI_API_KEY)
 
 def get_gemini_model():
@@ -591,21 +591,17 @@ def api_get_history():
 # =========================
 # MAIN
 # =========================
+
+# Inisialisasi otomatis untuk mode WSGI (Vercel, Gunicorn, dll)
+print("[INFO] Menginisialisasi database...")
+init_db()
+print("[INFO] Memuat NLP Engine (Gemini)...")
+nlp_engine = NLPEngine()
+
 if __name__ == "__main__":
-    # 1. BUAT DATABASE DULU
     print("=" * 50)
     print("  HaloWarga - Chatbot Pelayanan Desa")
     print("=" * 50)
-    print("[STEP 1] Menginisialisasi database...")
-    init_db()
-
-    # 2. BARU LOAD NLP ENGINE
-    print("[STEP 2] Memuat NLP Engine (Gemini)...")
-    nlp_engine = NLPEngine()
-
-    # 3. JALANKAN SERVER
-    print("[STEP 3] Menjalankan server...")
-    print("-" * 50)
     print("  Chatbot : http://127.0.0.1:5000")
     print("  Admin   : http://127.0.0.1:5000/login")
     print("  Login   : admin / 12345")
