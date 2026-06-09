@@ -1,4 +1,11 @@
-Flask==3.0.0
-Flask-Cors==4.0.0
-google-generativeai==0.5.2
-scikit-learn==1.4.0
+User Chatbot:
+http://127.0.0.1:5000
+
+Login Admin:
+http://127.0.0.1:5000/login
+
+Dashboard:
+http://127.0.0.1:5000/admin
+
+Riwayat:
+http://127.0.0.1:5000/history

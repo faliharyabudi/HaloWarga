@@ -87,6 +87,47 @@
         .quick-link{padding:10px 20px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;color:rgba(255,255,255,0.6);text-decoration:none;font-size:13px;font-weight:500;transition:all 0.2s}
         .quick-link:hover{border-color:rgba(5,150,105,0.2);color:#34d399}
 
+        /* Live Feed */
+        .live-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+        .live-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 1.2s ease-in-out infinite}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+        .feed-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:4px}
+        .feed-list::-webkit-scrollbar{width:5px}
+        .feed-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:3px}
+        .feed-item{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:14px 16px;transition:border-color 0.3s}
+        .feed-item.new-item{border-color:rgba(5,150,105,0.35);animation:highlightIn 1s ease forwards}
+        @keyframes highlightIn{0%{background:rgba(5,150,105,0.1)}100%{background:rgba(255,255,255,0.025)}}
+        .feed-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+        .feed-id{font-size:11px;color:rgba(255,255,255,0.25);font-family:monospace}
+        .feed-ip{font-size:11px;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.35);padding:2px 8px;border-radius:6px;font-family:monospace}
+        .feed-time{font-size:11px;color:rgba(255,255,255,0.25);margin-left:auto}
+        .feed-user{font-size:13px;color:#f0fdf4;font-weight:600;margin-bottom:5px}
+        .feed-user::before{content:'👤 ';font-size:12px}
+        .feed-bot{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5}
+        .feed-bot::before{content:'🤖 ';font-size:12px}
+        .feed-empty{text-align:center;padding:32px;color:rgba(255,255,255,0.2);font-size:13px}
+        .last-update{font-size:11px;color:rgba(255,255,255,0.2);margin-top:10px;text-align:right}
+        .stat-value{transition:all 0.4s ease}
+        .stat-updated{color:#34d399 !important}
+
+        /* Modal */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:1000;opacity:0;transition:opacity 0.3s}
+        .modal-overlay.active{display:flex;opacity:1}
+        .modal-content{background:#111;border:1px solid rgba(255,255,255,0.1);width:90%;max-width:500px;border-radius:20px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.4);transform:translateY(20px);transition:transform 0.3s}
+        .modal-overlay.active .modal-content{transform:translateY(0)}
+        .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+        .modal-title{font-size:18px;font-weight:700;color:#f0fdf4}
+        .btn-close{background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:24px}
+        .modal-body{max-height:400px;overflow-y:auto;padding-right:8px}
+        .modal-body::-webkit-scrollbar{width:5px}
+        .modal-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
+        .query-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;margin-bottom:8px;font-size:14px;color:rgba(255,255,255,0.8)}
+        .query-count{background:rgba(5,150,105,0.15);color:#34d399;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+        
+        .clickable-card{cursor:pointer;position:relative}
+        .clickable-card::after{content:'Klik untuk detail';position:absolute;bottom:10px;right:24px;font-size:10px;color:rgba(5,150,105,0.6);opacity:0;transition:opacity 0.2s}
+        .clickable-card:hover::after{opacity:1}
+
         @media(max-width:768px){
             .sidebar{display:none}
             .main-content{margin-left:0;padding:20px}
@@ -143,9 +184,15 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <div class="page-header">
-                <h1>Dashboard</h1>
-                <p>Kelola data FAQ dan pantau aktivitas chatbot HaloWarga</p>
+            <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Kelola data FAQ dan pantau aktivitas chatbot HaloWarga</p>
+                </div>
+                <div class="stat-card" style="padding:12px 20px;text-align:right;min-width:180px">
+                    <div id="live-clock" style="font-size:24px;font-weight:800;color:#34d399;font-family:monospace">00:00:00</div>
+                    <div id="live-date" style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:4px">Memuat tanggal...</div>
+                </div>
             </div>
 
             <!-- Stats -->
@@ -154,23 +201,48 @@
                     <div class="stat-icon" style="background:rgba(5,150,105,0.12)">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     </div>
-                    <div class="stat-value">{{ faq_count }}</div>
+                    <div class="stat-value" id="stat-faq">{{ faq_count }}</div>
                     <div class="stat-label">Total FAQ</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon" style="background:rgba(13,148,136,0.12)">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     </div>
-                    <div class="stat-value">{{ chat_count }}</div>
+                    <div class="stat-value" id="stat-chat">{{ chat_count }}</div>
                     <div class="stat-label">Total Chat</div>
                 </div>
-                <div class="stat-card">
+                <div class="stat-card clickable-card" id="card-unique">
                     <div class="stat-icon" style="background:rgba(8,145,178,0.12)">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
                     </div>
-                    <div class="stat-value">{{ unique_queries }}</div>
-                    <div class="stat-label">Pertanyaan Unik</div>
+                    <div class="stat-value" id="stat-unique">{{ unique_queries }}</div>
+                    <div class="stat-label">Variasi Pertanyaan</div>
                 </div>
+            </div>
+
+            <!-- Modal Unique Queries -->
+            <div id="modal-unique" class="modal-overlay">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Topik & Frekuensi Tanya</h3>
+                        <button class="btn-close" id="close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body" id="unique-list-body">
+                        <!-- List populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Chat Feed -->
+            <div class="section-card" style="animation-delay:0.25s">
+                <div class="section-card-header">
+                    <h2>Live Chat Feed</h2>
+                    <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+                </div>
+                <div class="feed-list" id="feed-list">
+                    <div class="feed-empty">Memuat data chat...</div>
+                </div>
+                <div class="last-update">Update terakhir: <span id="last-update-time">—</span></div>
             </div>
 
             <!-- FAQ Management -->
@@ -228,5 +300,125 @@
             </div>
         </main>
     </div>
+
+<script>
+(function() {
+    let lastTopId = -1;
+
+    function animateStat(el, newVal) {
+        if (el.textContent.trim() !== String(newVal)) {
+            el.textContent = newVal;
+            el.classList.add('stat-updated');
+            setTimeout(() => el.classList.remove('stat-updated'), 1000);
+        }
+    }
+
+    function updateStats() {
+        fetch('/api/stats')
+            .then(r => r.json())
+            .then(d => {
+                animateStat(document.getElementById('stat-chat'), d.chat_count);
+                animateStat(document.getElementById('stat-unique'), d.unique_queries);
+                animateStat(document.getElementById('stat-faq'), d.faq_count);
+            })
+            .catch(() => {});
+    }
+
+    function truncate(str, n) {
+        return str && str.length > n ? str.substring(0, n) + '...' : str;
+    }
+
+    function updateFeed() {
+        fetch('/api/recent-chats')
+            .then(r => r.json())
+            .then(chats => {
+                const list = document.getElementById('feed-list');
+                const timeEl = document.getElementById('last-update-time');
+                const now = new Date();
+                timeEl.textContent = now.toLocaleTimeString('id-ID');
+
+                if (!chats || chats.length === 0) {
+                    list.innerHTML = '<div class="feed-empty">Belum ada chat masuk.</div>';
+                    lastTopId = -1;
+                    return;
+                }
+
+                const newTopId = chats[0].id;
+                const html = chats.map((c, i) => {
+                    const isNew = (lastTopId >= 0 && c.id > lastTopId);
+                    return `<div class="feed-item${isNew ? ' new-item' : ''}">
+                        <div class="feed-meta">
+                            <span class="feed-id">#${c.id}</span>
+                            <span class="feed-ip">${c.ip_address || 'unknown'}</span>
+                            <span class="feed-time">${c.timestamp || ''}</span>
+                        </div>
+                        <div class="feed-user">${truncate(c.user_message, 120)}</div>
+                        <div class="feed-bot">${truncate(c.bot_reply, 160)}</div>
+                    </div>`;
+                }).join('');
+
+                list.innerHTML = html;
+                lastTopId = newTopId;
+            })
+            .catch(() => {});
+    }
+
+    // Live Clock Logic
+    function updateClock() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('id-ID', { hour12: false });
+        const dateStr = now.toLocaleDateString('id-ID', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        
+        const clockEl = document.getElementById('live-clock');
+        const dateEl = document.getElementById('live-date');
+        if (clockEl) clockEl.textContent = timeStr;
+        if (dateEl) dateEl.textContent = dateStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Jalankan langsung, lalu setiap 5 detik
+    updateStats();
+    updateFeed();
+    setInterval(() => { updateStats(); updateFeed(); }, 5000);
+
+    // Initial click listener for unique questions
+    const modal = document.getElementById('modal-unique');
+    const cardUnique = document.getElementById('card-unique');
+    const closeBtn = document.getElementById('close-modal');
+    const listBody = document.getElementById('unique-list-body');
+
+    cardUnique.addEventListener('click', () => {
+        listBody.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.3)">Mengambil data...</div>';
+        modal.classList.add('active');
+        
+        fetch('/api/unique-queries')
+            .then(r => r.json())
+            .then(data => {
+                if (!data || data.length === 0) {
+                    listBody.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.3)">Belum ada pertanyaan.</div>';
+                    return;
+                }
+                listBody.innerHTML = data.map(item => `
+                    <div class="query-item">
+                        <span>${item.query}</span>
+                        <span class="query-count">${item.count}x tanya</span>
+                    </div>
+                `).join('');
+            })
+            .catch(() => {
+                listBody.innerHTML = '<div style="text-align:center;padding:20px;color:#ef4444">Gagal memuat data.</div>';
+            });
+    });
+
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+})();
+</script>
 </body>
 </html>
