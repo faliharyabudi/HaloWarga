@@ -6,6 +6,7 @@ import csv
 import time
 import sqlite3
 import secrets
+import shutil
 from contextlib import contextmanager
 from collections import defaultdict
 from functools import wraps
@@ -21,7 +22,17 @@ from sklearn.metrics.pairwise import cosine_similarity  # type: ignore[import-un
 app: Any = Flask(__name__)
 app.secret_key = os.environ.get("HALOWARGA_SECRET", secrets.token_hex(32))
 
-DB: str = os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.db")
+if os.environ.get("VERCEL"):
+    DB: str = "/tmp/database.db"
+    original_db = os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.db")
+    if not os.path.exists(DB) and os.path.exists(original_db):
+        try:
+            shutil.copy2(original_db, DB)
+        except Exception as e:
+            print(f"Failed to copy DB: {e}")
+else:
+    DB: str = os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.db")
+
 CSV_PATH: str = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dataset", "faq.csv")
 
 MAX_MSG_LENGTH: int = 500
@@ -598,17 +609,22 @@ def logout() -> Any:
 # =========================
 # MAIN
 # =========================
+def setup_app() -> None:
+    global nlp_engine
+    print("[STEP 1] Menginisialisasi database...")
+    init_db()
+    if nlp_engine is None:
+        print("[STEP 2] Memuat NLP Engine...")
+        nlp_engine = NLPEngine()
+        nlp_engine.load_data()
+
+# Call setup for Vercel or any WSGI
+setup_app()
+
 if __name__ == "__main__":
     print("=" * 50)
     print("  HaloWarga - Chatbot Pelayanan Desa")
     print("=" * 50)
-
-    print("[STEP 1] Menginisialisasi database...")
-    init_db()
-
-    print("[STEP 2] Memuat NLP Engine...")
-    nlp_engine = NLPEngine()
-    nlp_engine.load_data()
 
     print("[STEP 3] Menjalankan server...")
     print("-" * 50)
